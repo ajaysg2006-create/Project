@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELECTRICAL PANEL THERMAL IMAGING · INDUSTRIAL</title>
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Chart.js for trend lines -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0f1a;
+      font-family: 'Inter', sans-serif;
+      padding: 24px;
+      color: #eef2f6;
+    }
+
+    .dashboard {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: #141b2b;
+      padding: 18px 28px;
+      border-radius: 24px;
+      border: 1px solid #2a3442;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    }
+
+    .header-left h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+    }
+
+    .header-left h1 i {
+      color: #f0b34b;
+      font-size: 2rem;
+    }
+
+    .header-left .sub {
+      font-size: 0.9rem;
+      color: #8b9eb0;
+      margin-top: 6px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1f2a3a;
+      padding: 12px 24px;
+      border-radius: 60px;
+      border-left: 6px solid #2ecc71;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-badge.critical { border-left-color: #e74c3c; background: #2a1e1e; }
+    .status-badge.warning { border-left-color: #f1c40f; background: #2a2617; }
+    .status-badge.fault { border-left-color: #f39c12; background: #2a2418; }
+    .status-badge.normal { border-left-color: #2ecc71; background: #1a2a1e; }
+
+    .badge-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #2ecc71;
+      box-shadow: 0 0 12px #2ecc71;
+    }
+
+    .critical .badge-dot { background: #e74c3c; box-shadow: 0 0 12px #e74c3c; }
+    .warning .badge-dot { background: #f1c40f; box-shadow: 0 0 12px #f1c40f; }
+    .fault .badge-dot { background: #f39c12; box-shadow: 0 0 12px #f39c12; }
+
+    /* grid layout */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: #141b2b;
+      border-radius: 24px;
+      border: 1px solid #263040;
+      padding: 20px 22px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+      transition: all 0.2s;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #2a3442;
+      padding-bottom: 12px;
+    }
+
+    .card-header h3 {
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #d0dbe8;
+    }
+
+    .card-header h3 i {
+      color: #4a8bb9;
+    }
+
+    .sensor-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .unit {
+      font-size: 1rem;
+      color: #9aaec2;
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    .reading-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed #253040;
+    }
+
+    .reading-row:last-child {
+      border-bottom: none;
+    }
+
+    .reading-label {
+      color: #97a9bc;
+      font-weight: 500;
+    }
+
+    .reading-value {
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .fault {
+      color: #f39c12;
+    }
+
+    /* thermal map */
+    .thermal-grid {
+      display: grid;
+      grid-template-columns: repeat(32, 1fr);
+      gap: 2px;
+      aspect-ratio: 32 / 24;
+      background: #0a0e14;
+      padding: 8px;
+      border-radius: 14px;
+      border: 1px solid #2c3a4a;
+      margin-top: 8px;
+    }
+
+    .pixel {
+      background: #1e2a36;
+      border-radius: 2px;
+      transition: background 0.15s;
+    }
+
+    .hotspot-marker {
+      outline: 2px solid #fff;
+      box-shadow: 0 0 12px #f1c40f;
+      z-index: 2;
+      border-radius: 2px;
+    }
+
+    /* mini trends */
+    .chart-container {
+      height: 100px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    /* LED status */
+    .led-indicators {
+      display: flex;
+      gap: 18px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+
+    .led {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1b2332;
+      padding: 8px 18px;
+      border-radius: 40px;
+      border: 1px solid #2f3e50;
+    }
+
+    .led-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #3a4a5a;
+      transition: 0.1s;
+    }
+
+    .led-dot.active-green { background: #2ecc71; box-shadow: 0 0 16px #2ecc71; }
+    .led-dot.active-yellow { background: #f1c40f; box-shadow: 0 0 16px #f1c40f; }
+    .led-dot.active-red { background: #e74c3c; box-shadow: 0 0 16px #e74c3c; }
+
+    /* misc */
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      background: #2a3442;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: #b8c9db;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #5a6c7e;
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 1100px) {
+      .grid-2col, .grid-3col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>
+        <i class="fas fa-microchip"></i> ELECTRICAL PANEL THERMAL IMAGING
+      </h1>
+      <div class="sub">INDUSTRIAL MODEL · SPS PROJECT HUB</div>
+    </div>
+    <div id="statusBadge" class="status-badge normal">
+      <span class="badge-dot"></span>
+      <span id="statusText">NORMAL</span>
+    </div>
+  </div>
+
+  <!-- ROW 1: Thermal map + temperature summary -->
+  <div class="grid-2col">
+    <!-- Thermal image (32x24) -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-thermometer-half"></i> THERMAL MAP (32×24)</h3>
+        <span class="badge" id="hotspotCoords">Hotspot: --, --</span>
+      </div>
+      <div id="thermalMap" class="thermal-grid"></div>
+      <div class="flex-between" style="margin-top: 12px;">
+        <span><i class="fas fa-arrow-down" style="color:#4a8bb9;"></i> Min: <strong id="thermalMin">--</strong> °C</span>
+        <span><i class="fas fa-arrow-up" style="color:#e67e22;"></i> Max: <strong id="thermalMax">--</strong> °C</span>
+        <span><i class="fas fa-chart-line" style="color:#2ecc71;"></i> Avg: <strong id="thermalAvg">--</strong> °C</span>
+      </div>
+    </div>
+
+    <!-- Environment & MQ summary -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-leaf"></i> ENVIRONMENT & GAS</h3>
+        <span class="badge" id="sensorHealth">All sensors OK</span>
+      </div>
+      <div class="reading-row">
+        <span class="reading-label"><i class="fas fa-temperature-low"></i> Ambient Temp</span>
+        <span class="reading-value" id="ambientTemp">-- °C</span>
+      </div>
+      <div class="reading-row">
+        <span class="reading-label"><i class="fas fa-tint"></i> Humidity</span>
+        <span class="reading-value" id="humidity">-- %</span>
+      </div>
+      <div class="reading-row">
+        <span class="reading-label"><i class="fas fa-gas-pump"></i> MQ Raw / Baseline</span>
+        <span class="reading-value" id="mqRawBaseline">-- / --</span>
+      </div>
+      <div class="reading-row">
+        <span class="reading-label"><i class="fas fa-chart-bar"></i> MQ Difference</span>
+        <span class="reading-value" id="mqDifference">--</span>
+      </div>
+      <div class="reading-row">
+        <span class="reading-label"><i class="fas fa-percent"></i> MQ ADC Level</span>
+        <span class="reading-value" id="mqPercent">-- %</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2: Trend charts & LED indicators -->
+  <div class="grid-3col">
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-chart-line"></i> THERMAL TREND</h3>
+      </div>
+      <div class="chart-container">
+        <canvas id="thermalChart"></canvas>
+      </div>
+      <div class="footer-note">Last 10 readings</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-chart-line"></i> AMBIENT TEMP</h3>
+      </div>
+      <div class="chart-container">
+        <canvas id="ambientChart"></canvas>
+      </div>
+      <div class="footer-note">Last 10 readings</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-lightbulb"></i> LED STATUS</h3>
+      </div>
+      <div class="led-indicators">
+        <div class="led">
+          <div id="ledGreen" class="led-dot"></div> <span>Green</span>
+        </div>
+        <div class="led">
+          <div id="ledYellow" class="led-dot"></div> <span>Yellow</span>
+        </div>
+        <div class="led">
+          <div id="ledRed" class="led-dot"></div> <span>Red</span>
+        </div>
+      </div>
+      <div class="reading-row" style="margin-top: 18px;">
+        <span class="reading-label">WiFi RSSI</span>
+        <span class="reading-value" id="wifiRSSI">-- dBm</span>
+      </div>
+      <div class="reading-row">
+        <span class="reading-label">Last Update</span>
+        <span class="reading-value" id="lastUpdate">--</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <i class="fas fa-shield-alt"></i> Industrial Thermal Monitoring · Real-time Firebase data
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  // FIREBASE CONFIG (same as ESP32)
+  // ============================================================
+  const FIREBASE_URL = "https://project-79607-default-rtdb.asia-southeast1.firebasedatabase.app";
+  const FIREBASE_SECRET = "BWninEZ9yEyblnBgjRSMJhqUelak0sUHtwbPQrWe";
+
+  // ============================================================
+  // DOM references
+  // ============================================================
+  const thermalMapEl = document.getElementById('thermalMap');
+  const statusBadge = document.getElementById('statusBadge');
+  const statusText = document.getElementById('statusText');
+
+  const thermalMinEl = document.getElementById('thermalMin');
+  const thermalMaxEl = document.getElementById('thermalMax');
+  const thermalAvgEl = document.getElementById('thermalAvg');
+  const hotspotCoordsEl = document.getElementById('hotspotCoords');
+
+  const ambientTempEl = document.getElementById('ambientTemp');
+  const humidityEl = document.getElementById('humidity');
+  const mqRawBaselineEl = document.getElementById('mqRawBaseline');
+  const mqDifferenceEl = document.getElementById('mqDifference');
+  const mqPercentEl = document.getElementById('mqPercent');
+  const sensorHealthEl = document.getElementById('sensorHealth');
+
+  const ledGreen = document.getElementById('ledGreen');
+  const ledYellow = document.getElementById('ledYellow');
+  const ledRed = document.getElementById('ledRed');
+  const wifiRSSIEl = document.getElementById('wifiRSSI');
+  const lastUpdateEl = document.getElementById('lastUpdate');
+
+  // ============================================================
+  // Chart initialisation
+  // ============================================================
+  const thermalCtx = document.getElementById('thermalChart').getContext('2d');
+  const ambientCtx = document.getElementById('ambientChart').getContext('2d');
+
+  const thermalChart = new Chart(thermalCtx, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Max Temp °C',
+        data: [],
+        borderColor: '#e67e22',
+        backgroundColor: 'rgba(230, 126, 34, 0.15)',
+        tension: 0.2,
+        fill: true,
+        pointRadius: 3,
+        borderWidth: 2,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { display: false },
+        y: {
+          grid: { color: '#2a3442' },
+          ticks: { color: '#b0c4d9', font: { size: 9 } }
+        }
+      }
+    }
+  });
+
+  const ambientChart = new Chart(ambientCtx, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Ambient °C',
+        data: [],
+        borderColor: '#2ecc71',
+        backgroundColor: 'rgba(46, 204, 113, 0.1)',
+        tension: 0.2,
+        fill: true,
+        pointRadius: 3,
+        borderWidth: 2,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { display: false },
+        y: {
+          grid: { color: '#2a3442' },
+          ticks: { color: '#b0c4d9', font: { size: 9 } }
+        }
+      }
+    }
+  });
+
+  // ============================================================
+  // Thermal map builder (32x24)
+  // ============================================================
+  function buildThermalMap(pixels) {
+    if (!pixels || pixels.length !== 768) {
+      // clear map or show placeholder
+      thermalMapEl.innerHTML = '';
+      for (let i = 0; i < 768; i++) {
+        const div = document.createElement('div');
+        div.className = 'pixel';
+        thermalMapEl.appendChild(div);
+      }
+      return;
+    }
+
+    // determine min/max for colour scaling
+    const min = Math.min(...pixels);
+    const max = Math.max(...pixels);
+    const range = max - min || 1;
+
+    thermalMapEl.innerHTML = '';
+    for (let i = 0; i < 768; i++) {
+      const temp = pixels[i];
+      // Normalised value 0-1
+      const norm = (temp - min) / range;
+
+      // Colour mapping: blue (cool) -> cyan -> yellow -> orange -> red (hot)
+      let r, g, b;
+      if (norm < 0.2) {
+        // deep blue to light blue
+        r = 0; g = Math.floor(100 + 155 * norm * 5); b = 255;
+      } else if (norm < 0.5) {
+        // cyan to yellow
+        r = Math.floor(255 * (norm - 0.2) * 3.33);
+        g = 255;
+        b = Math.floor(255 * (1 - (norm - 0.2) * 3.33));
+      } else if (norm < 0.8) {
+        // yellow to orange
+        r = 255;
+        g = Math.floor(255 * (1 - (norm - 0.5) * 3.33));
+        b = 0;
+      } else {
+        // orange to red
+        r = 255;
+        g = Math.floor(100 * (1 - (norm - 0.8) * 5));
+        b = 0;
+      }
+
+      const div = document.createElement('div');
+      div.className = 'pixel';
+      div.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+
+      // hotspot marker will be added later based on max index
+      thermalMapEl.appendChild(div);
+    }
+
+    // add hotspot marker
+    const maxIndex = pixels.indexOf(max);
+    if (maxIndex !== -1 && thermalMapEl.children[maxIndex]) {
+      thermalMapEl.children[maxIndex].classList.add('hotspot-marker');
+    }
+  }
+
+  // ============================================================
+  // Update UI from Firebase data
+  // ============================================================
+  function updateDashboard(data) {
+    if (!data) return;
+
+    // ----- RISK STATUS -----
+    const risk = data.riskStatus || 'UNKNOWN';
+    statusText.innerText = risk;
+    statusBadge.className = 'status-badge ' + risk.toLowerCase().replace(' ', '-');
+    if (risk === 'CRITICAL') statusBadge.classList.add('critical');
+    else if (risk === 'WARNING') statusBadge.classList.add('warning');
+    else if (risk === 'SENSOR FAULT') statusBadge.classList.add('fault');
+    else if (risk === 'NORMAL') statusBadge.classList.add('normal');
+
+    // ----- THERMAL -----
+    const thermalValid = data.thermalStatus === true;
+    if (thermalValid) {
+      thermalMinEl.innerText = data.thermalMin?.toFixed(1) ?? '--';
+      thermalMaxEl.innerText = data.thermalMax?.toFixed(1) ?? '--';
+      thermalAvgEl.innerText = data.thermalAvg?.toFixed(1) ?? '--';
+      hotspotCoordsEl.innerText = `Hotspot: ${data.hotspotX ?? '--'}, ${data.hotspotY ?? '--'}`;
+      if (data.thermalPixels) {
+        buildThermalMap(data.thermalPixels);
+      }
+    } else {
+      thermalMinEl.innerText = '--';
+      thermalMaxEl.innerText = '--';
+      thermalAvgEl.innerText = '--';
+      hotspotCoordsEl.innerText = 'Hotspot: --, --';
+      // render empty map
+      buildThermalMap(null);
+    }
+
+    // ----- ENVIRONMENT -----
+    const dhtOk = data.dhtStatus === true;
+    if (dhtOk) {
+      ambientTempEl.innerText = data.ambientTemperature?.toFixed(2) + ' °C' || '-- °C';
+      humidityEl.innerText = data.humidity?.toFixed(1) + ' %' || '-- %';
+    } else {
+      ambientTempEl.innerText = 'FAULT';
+      humidityEl.innerText = 'FAULT';
+    }
+
+    // MQ
+    const mqOk = data.mqStatus === true;
+    mqRawBaselineEl.innerText = `${data.mqRaw ?? '--'} / ${data.mqBaseline ?? '--'}`;
+    mqDifferenceEl.innerText = data.mqDifference ?? '--';
+    mqPercentEl.innerText = (data.mqPercent ?? 0).toFixed(1) + ' %';
+
+    // Sensor health
+    const faults = [];
+    if (!dhtOk) faults.push('DHT');
+    if (!thermalValid) faults.push('Thermal');
+    if (!mqOk) faults.push('MQ');
+    sensorHealthEl.innerText = faults.length ? 'Fault: ' + faults.join(', ') : 'All sensors OK';
+
+    // ----- LEDS -----
+    ledGreen.classList.toggle('active-green', data.greenLED === 1);
+    ledYellow.classList.toggle('active-yellow', data.yellowLED === 1);
+    ledRed.classList.toggle('active-red', data.redLED === 1);
+
+    // ----- WiFi & timestamp -----
+    wifiRSSIEl.innerText = (data.wifiRSSI ?? '--') + ' dBm';
+    if (data.timestamp) {
+      const ts = new Date(data.timestamp * 1000);
+      lastUpdateEl.innerText = ts.toLocaleTimeString();
+    } else {
+      lastUpdateEl.innerText = '--';
+    }
+
+    // ----- TREND CHARTS -----
+    if (thermalValid && data.thermalMax != null) {
+      const now = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+      addData(thermalChart, now, data.thermalMax);
+    }
+    if (dhtOk && data.ambientTemperature != null) {
+      const now = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+      addData(ambientChart, now, data.ambientTemperature);
+    }
+  }
+
+  function addData(chart, label, value) {
+    chart.data.labels.push(label);
+    chart.data.datasets[0].data.push(value);
+    if (chart.data.labels.length > 10) {
+      chart.data.labels.shift();
+      chart.data.datasets[0].data.shift();
+    }
+    chart.update();
+  }
+
+  // ============================================================
+  // Fetch from Firebase (polling every 3 seconds)
+  // ============================================================
+  async function fetchFirebaseData() {
+    try {
+      const url = `${FIREBASE_URL}/IndustrialSafety/live.json?auth=${FIREBASE_SECRET}`;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (data) updateDashboard(data);
+    } catch (error) {
+      console.warn('Firebase fetch error:', error.message);
+      // show offline indicator if desired
+    }
+  }
+
+  // initial fetch + periodic polling
+  fetchFirebaseData();
+  setInterval(fetchFirebaseData, 3000);
+
+  // ============================================================
+  // Initialize empty thermal map grid (placeholder)
+  // ============================================================
+  window.addEventListener('load', () => {
+    buildThermalMap(null);
+  });
+</script>
+</body>
+</html>
