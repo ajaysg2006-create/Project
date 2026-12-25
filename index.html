@@ -113,6 +113,12 @@
       align-items: stretch;
     }
 
+    .grid-2col-log {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
     .grid-3col {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -136,6 +142,8 @@
       margin-bottom: 14px;
       border-bottom: 1px solid #2a3442;
       padding-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .card-header h3 {
@@ -175,23 +183,13 @@
       user-select: none;
     }
 
-    /* Top horizontal copper busbar */
     .bus-top {
       position: absolute;
-      top: 11%;
-      left: 12%;
-      width: 76%;
-      height: 6%;
+      top: 11%; left: 12%; width: 76%; height: 6%;
       background: linear-gradient(90deg, #b86b35, #e29b63, #c4733b);
-      border: 1px solid #f3c195;
-      border-radius: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
+      border: 1px solid #f3c195; border-radius: 2px;
+      display: flex; align-items: center; justify-content: space-around;
       box-shadow: 0 2px 6px rgba(0,0,0,0.5);
-      font-size: 0.56rem;
-      font-weight: 700;
-      color: #2b1608;
     }
 
     .bus-screw {
@@ -199,139 +197,72 @@
       background: #d9d9d9; border: 1px solid #555;
     }
 
-    /* Main breaker left */
     .main-breaker {
       position: absolute;
-      top: 18%;
-      left: 4.5%;
-      width: 17%;
-      height: 29%;
-      background: #7b848e;
-      border: 2px solid #98a2ad;
-      border-radius: 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 4px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      top: 18%; left: 4.5%; width: 17%; height: 29%;
+      background: #7b848e; border: 2px solid #98a2ad; border-radius: 4px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 6px 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
     }
     .breaker-title {
-      font-size: 0.56rem;
-      font-weight: 700;
-      color: #10151c;
-      text-transform: uppercase;
-      text-align: center;
+      font-size: 0.56rem; font-weight: 700; color: #10151c;
+      text-transform: uppercase; text-align: center;
     }
     .breaker-toggle {
-      width: 42%;
-      height: 28%;
-      background: #1b222a;
-      border-radius: 2px;
-      border: 1px solid #333;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 42%; height: 28%; background: #1b222a; border-radius: 2px;
+      border: 1px solid #333; display: flex; align-items: center; justify-content: center;
     }
     .breaker-toggle::after {
-      content: "";
-      width: 60%; height: 30%;
-      background: #2ecc71;
-      border-radius: 1px;
+      content: ""; width: 60%; height: 30%; background: #2ecc71; border-radius: 1px;
     }
 
-    /* Vertical copper risers + 6 MCCBs */
     .mccb-row {
       position: absolute;
-      bottom: 16%;
-      left: 21%;
-      width: 63%;
-      height: 48%;
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 2.2%;
+      bottom: 16%; left: 21%; width: 63%; height: 48%;
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.2%;
       align-items: end;
     }
 
     .mccb-column {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      height: 100%;
-      justify-content: flex-end;
-      position: relative;
+      display: flex; flex-direction: column; align-items: center;
+      height: 100%; justify-content: flex-end; position: relative;
     }
 
     .copper-riser {
-      width: 42%;
-      height: 44%;
+      width: 42%; height: 44%;
       background: linear-gradient(180deg, #e29b63, #b86b35);
-      border: 1px solid #f3c195;
-      border-radius: 2px;
-      margin-bottom: 3px;
-      position: relative;
+      border: 1px solid #f3c195; border-radius: 2px;
+      margin-bottom: 3px; position: relative;
     }
     .copper-riser::after {
-      content: "";
-      position: absolute;
-      top: 8%; left: 15%;
-      width: 70%; height: 7px;
-      background: #d9d9d9;
-      border-radius: 2px;
+      content: ""; position: absolute; top: 8%; left: 15%;
+      width: 70%; height: 7px; background: #d9d9d9; border-radius: 2px;
     }
 
     .mccb-unit {
-      width: 100%;
-      height: 52%;
-      background: #c9cfd6;
-      border: 2px solid #8d97a3;
-      border-radius: 3px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 5px 2px;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.45);
-      position: relative;
+      width: 100%; height: 52%; background: #c9cfd6;
+      border: 2px solid #8d97a3; border-radius: 3px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 5px 2px; box-shadow: 0 3px 8px rgba(0,0,0,0.45);
     }
 
     .mccb-window {
-      width: 38%;
-      height: 35%;
-      background: #1c2229;
-      border: 1px solid #555;
-      border-radius: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 38%; height: 35%; background: #1c2229;
+      border: 1px solid #555; border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
     }
     .mccb-window::after {
-      content: "";
-      width: 60%; height: 30%;
-      background: #e74c3c;
+      content: ""; width: 60%; height: 30%; background: #e74c3c;
     }
 
-    .mccb-label {
-      font-size: 0.52rem;
-      font-weight: 800;
-      color: #141a22;
-    }
+    .mccb-label { font-size: 0.52rem; font-weight: 800; color: #141a22; }
 
-    /* Bottom earth & neutral bars */
     .earth-bar {
-      position: absolute;
-      bottom: 4%;
-      left: 4.5%;
-      width: 11%;
-      height: 44%;
+      position: absolute; bottom: 4%; left: 4.5%; width: 11%; height: 44%;
       background: linear-gradient(180deg, #2e7d32, #1b5e20);
-      border: 1px solid #7cb342;
-      border-radius: 4px;
-      padding: 6px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-around;
+      border: 1px solid #7cb342; border-radius: 4px;
+      padding: 6px 2px; display: flex; flex-direction: column;
+      align-items: center; justify-content: space-around;
     }
     .earth-screw {
       width: 10px; height: 10px; border-radius: 50%;
@@ -339,19 +270,11 @@
     }
 
     .neutral-bar {
-      position: absolute;
-      bottom: 7%;
-      right: 3%;
-      width: 5.5%;
-      height: 42%;
+      position: absolute; bottom: 7%; right: 3%; width: 5.5%; height: 42%;
       background: linear-gradient(180deg, #1565c0, #0d47a1);
-      border: 1px solid #64b5f6;
-      border-radius: 4px;
-      padding: 6px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-around;
+      border: 1px solid #64b5f6; border-radius: 4px;
+      padding: 6px 2px; display: flex; flex-direction: column;
+      align-items: center; justify-content: space-around;
     }
     .neutral-screw {
       width: 9px; height: 9px; border-radius: 50%;
@@ -359,44 +282,25 @@
     }
 
     .bottom-term-bar {
-      position: absolute;
-      bottom: 5%;
-      left: 21%;
-      width: 63%;
-      height: 7%;
-      background: #5c6672;
-      border: 1px solid #8793a2;
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      font-size: 0.55rem;
-      color: #dfe6ee;
-      font-weight: 600;
+      position: absolute; bottom: 5%; left: 21%; width: 63%; height: 7%;
+      background: #5c6672; border: 1px solid #8793a2; border-radius: 3px;
+      display: flex; align-items: center; justify-content: space-around;
+      font-size: 0.55rem; color: #dfe6ee; font-weight: 600;
     }
 
-    /* Component Zone Highlight Boxes */
     .zone-box {
-      position: absolute;
-      border: 1.5px solid transparent;
-      border-radius: 5px;
-      transition: all 0.25s;
-      pointer-events: none;
+      position: absolute; border: 1.5px solid transparent;
+      border-radius: 5px; transition: all 0.25s; pointer-events: none;
     }
-
     .zone-box.hot-warning {
-      border-color: #f1c40f;
-      background: rgba(241,196,15,0.18);
+      border-color: #f1c40f; background: rgba(241,196,15,0.18);
       box-shadow: 0 0 16px rgba(241,196,15,0.65);
     }
-
     .zone-box.hot-critical {
-      border-color: #e74c3c;
-      background: rgba(231,76,60,0.26);
+      border-color: #e74c3c; background: rgba(231,76,60,0.26);
       box-shadow: 0 0 22px rgba(231,76,60,0.9);
       animation: pulseFault 1s infinite alternate;
     }
-
     .zone-box.hot-normal {
       border-color: rgba(46, 204, 113, 0.55);
       background: rgba(46, 204, 113, 0.08);
@@ -407,31 +311,18 @@
       100% { box-shadow: 0 0 26px rgba(231,76,60,1); }
     }
 
-    /* Exact Fault Pin */
     .fault-pin {
-      position: absolute;
-      width: 28px;
-      height: 28px;
-      margin-left: -14px;
-      margin-top: -14px;
-      border-radius: 50%;
-      border: 3px solid #fff;
-      background: #e74c3c;
+      position: absolute; width: 28px; height: 28px;
+      margin-left: -14px; margin-top: -14px; border-radius: 50%;
+      border: 3px solid #fff; background: #e74c3c;
       box-shadow: 0 0 18px #e74c3c, 0 0 35px #e74c3c;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      color: #fff;
-      z-index: 10;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; color: #fff; z-index: 10;
       transition: left 0.3s, top 0.3s;
     }
     .fault-pin::before {
-      content: "";
-      position: absolute;
-      width: 44px; height: 44px;
-      border-radius: 50%;
-      border: 2px solid rgba(231,76,60,0.7);
+      content: ""; position: absolute; width: 44px; height: 44px;
+      border-radius: 50%; border: 2px solid rgba(231,76,60,0.7);
       animation: ripple 1.2s infinite;
     }
     @keyframes ripple {
@@ -439,150 +330,156 @@
       100% { transform: scale(1.6); opacity: 0; }
     }
     .fault-pin.warning-pin {
-      background: #f1c40f;
-      border-color: #141b2b;
-      box-shadow: 0 0 16px #f1c40f;
-      color: #111;
+      background: #f1c40f; border-color: #141b2b;
+      box-shadow: 0 0 16px #f1c40f; color: #111;
     }
     .fault-pin.normal-pin {
-      background: #2ecc71;
-      border-color: #fff;
+      background: #2ecc71; border-color: #fff;
       box-shadow: 0 0 12px #2ecc71;
-      width: 20px; height: 20px;
-      margin-left: -10px; margin-top: -10px;
+      width: 20px; height: 20px; margin-left: -10px; margin-top: -10px;
     }
     .fault-pin.hidden { display: none; }
 
-    /* Fault Location Banner */
     .fault-location-box {
-      margin-top: 12px;
-      background: #1b2333;
-      border: 1px solid #2d3b50;
-      border-radius: 12px;
-      padding: 12px 15px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      margin-top: 12px; background: #1b2333;
+      border: 1px solid #2d3b50; border-radius: 12px;
+      padding: 12px 15px; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px;
     }
     .fault-location-box.alert-critical { border-color: #e74c3c; background: #2b1818; }
     .fault-location-box.alert-warning { border-color: #f1c40f; background: #2a2516; }
 
     .fault-loc-title {
-      font-size: 0.76rem;
-      color: #8fa3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
+      font-size: 0.76rem; color: #8fa3b8;
+      text-transform: uppercase; letter-spacing: 0.7px;
     }
-    .fault-loc-value {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #fff;
-      margin-top: 2px;
-    }
-    .fault-loc-temp {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #e74c3c;
-    }
+    .fault-loc-value { font-size: 1.05rem; font-weight: 700; color: #fff; margin-top: 2px; }
+    .fault-loc-temp { font-size: 1.25rem; font-weight: 800; color: #e74c3c; }
 
     /* 32x24 THERMAL MAP */
     .thermal-wrapper {
-      position: relative;
-      background: #0a0e14;
-      padding: 8px;
-      border-radius: 12px;
-      border: 1px solid #2c3a4a;
+      position: relative; background: #0a0e14; padding: 8px;
+      border-radius: 12px; border: 1px solid #2c3a4a;
     }
 
     .thermal-grid {
       display: grid;
       grid-template-columns: repeat(32, 1fr);
       grid-template-rows: repeat(24, 1fr);
-      gap: 1.5px;
-      aspect-ratio: 32 / 24;
-      width: 100%;
+      gap: 1.5px; aspect-ratio: 32 / 24; width: 100%;
     }
 
     .pixel {
-      background: #1e2a36;
-      border-radius: 1.5px;
-      transition: background 0.15s;
-      cursor: crosshair;
+      background: #1e2a36; border-radius: 1.5px;
+      transition: background 0.15s; cursor: crosshair;
     }
-    .pixel:hover {
-      outline: 1.5px solid #fff;
-      z-index: 5;
-    }
+    .pixel:hover { outline: 1.5px solid #fff; z-index: 5; }
 
     .hotspot-marker {
       outline: 2px solid #ffffff;
       box-shadow: 0 0 10px #f1c40f, 0 0 18px #e74c3c;
-      z-index: 4;
-      position: relative;
+      z-index: 4; position: relative;
     }
 
     .thermal-overlay {
-      position: absolute;
-      inset: 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: rgba(10, 14, 20, 0.85);
-      border-radius: 8px;
-      color: #f39c12;
-      font-weight: 600;
-      gap: 8px;
-      text-align: center;
-      padding: 16px;
-      backdrop-filter: blur(2px);
-      z-index: 6;
+      position: absolute; inset: 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(10, 14, 20, 0.85); border-radius: 8px;
+      color: #f39c12; font-weight: 600; gap: 8px;
+      text-align: center; padding: 16px; backdrop-filter: blur(2px); z-index: 6;
     }
     .thermal-overlay.hidden { display: none; }
     .thermal-overlay i { font-size: 1.8rem; }
     .thermal-overlay small { color: #b0c4d9; font-weight: 400; }
 
     .thermal-legend {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 0.72rem;
-      color: #9bb0c4;
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 10px; font-size: 0.72rem; color: #9bb0c4;
     }
     .legend-gradient {
-      flex: 1;
-      height: 8px;
-      border-radius: 4px;
+      flex: 1; height: 8px; border-radius: 4px;
       background: linear-gradient(90deg, #0044ff, #00ffff, #ffff00, #ff8800, #ff0000);
     }
 
-    /* READINGS LIST */
     .reading-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px dashed #253040;
-      font-size: 0.9rem;
+      display: flex; justify-content: space-between;
+      padding: 8px 0; border-bottom: 1px dashed #253040; font-size: 0.9rem;
     }
     .reading-row:last-child { border-bottom: none; }
     .reading-label { color: #97a9bc; font-weight: 500; }
     .reading-value { font-weight: 600; color: #ffffff; }
-    .fault-text { color: #f39c12; font-weight: 600; }
+
+    /* FAULT LOG */
+    .log-controls {
+      display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+    }
+    .log-btn {
+      background: #1e2738; border: 1px solid #334359;
+      color: #c2d2e3; padding: 5px 11px; border-radius: 8px;
+      font-size: 0.75rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .log-btn:hover { background: #28354c; color: #fff; }
+    .log-btn.active { background: #2d67c4; border-color: #4b8af0; color: #fff; }
+    .log-btn.danger-btn { background: #3a1c1c; border-color: #7a2e2e; color: #ff9c9c; }
+    .log-btn.danger-btn:hover { background: #522222; }
+
+    .log-table-wrap {
+      max-height: 255px;
+      overflow-y: auto;
+      border: 1px solid #253040;
+      border-radius: 12px;
+      background: #0f1522;
+    }
+    .log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .log-table th {
+      position: sticky; top: 0;
+      background: #1a2334;
+      color: #8fa5bc;
+      text-align: left;
+      padding: 9px 10px;
+      font-weight: 600;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #2a374b;
+    }
+    .log-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #1c2636;
+      color: #dce6f2;
+      vertical-align: middle;
+    }
+    .log-table tr:last-child td { border-bottom: none; }
+
+    .sev-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 8px; border-radius: 20px;
+      font-size: 0.7rem; font-weight: 700;
+    }
+    .sev-CRITICAL { background: #3a1818; color: #ff6b6b; border: 1px solid #7c2a2a; }
+    .sev-WARNING { background: #382c12; color: #f1c40f; border: 1px solid #7a601b; }
+    .sev-SENSORFAULT { background: #382812; color: #f39c12; border: 1px solid #805719; }
+
+    .empty-log {
+      text-align: center;
+      padding: 28px 14px;
+      color: #64788e;
+      font-size: 0.88rem;
+    }
 
     .chart-container { height: 105px; margin-top: 8px; }
     .led-indicators { display: flex; gap: 12px; margin-top: 10px; justify-content: center; }
     .led {
       display: flex; align-items: center; gap: 7px;
       background: #1b2332; padding: 7px 14px;
-      border-radius: 40px; border: 1px solid #2f3e50;
-      font-size: 0.82rem;
+      border-radius: 40px; border: 1px solid #2f3e50; font-size: 0.82rem;
     }
-    .led-dot {
-      width: 13px; height: 13px; border-radius: 50%;
-      background: #3a4a5a;
-    }
+    .led-dot { width: 13px; height: 13px; border-radius: 50%; background: #3a4a5a; }
     .led-dot.active-green { background: #2ecc71; box-shadow: 0 0 14px #2ecc71; }
     .led-dot.active-yellow { background: #f1c40f; box-shadow: 0 0 14px #f1c40f; }
     .led-dot.active-red { background: #e74c3c; box-shadow: 0 0 14px #e74c3c; }
@@ -590,8 +487,7 @@
     .footer-note { text-align: center; color: #5a6c7e; font-size: 0.78rem; margin-top: 6px; }
 
     @media (max-width: 1280px) {
-      .grid-main { grid-template-columns: 1fr; }
-      .grid-3col { grid-template-columns: 1fr; }
+      .grid-main, .grid-2col-log, .grid-3col { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -627,94 +523,63 @@
       </div>
 
       <div class="panel-enclosure" id="panelEnclosure">
-        <!-- Top Copper Busbar -->
         <div class="bus-top" id="zone-bus_top">
           <span class="bus-screw"></span><span class="bus-screw"></span><span class="bus-screw"></span>
           <span class="bus-screw"></span><span class="bus-screw"></span><span class="bus-screw"></span>
         </div>
 
-        <!-- Main Breaker -->
         <div class="main-breaker" id="zone-main_breaker">
           <div class="breaker-title">MAIN<br>BREAKER</div>
           <div class="breaker-toggle"></div>
         </div>
 
-        <!-- 6 Vertical Risers + 6 MCCBs -->
         <div class="mccb-row">
           <div class="mccb-column" id="zone-mccb1">
             <div class="copper-riser"></div>
-            <div class="mccb-unit">
-              <span class="mccb-label">MCCB 1</span>
-              <div class="mccb-window"></div>
-            </div>
+            <div class="mccb-unit"><span class="mccb-label">MCCB 1</span><div class="mccb-window"></div></div>
           </div>
           <div class="mccb-column" id="zone-mccb2">
             <div class="copper-riser"></div>
-            <div class="mccb-unit">
-              <span class="mccb-label">MCCB 2</span>
-              <div class="mccb-window"></div>
-            </div>
+            <div class="mccb-unit"><span class="mccb-label">MCCB 2</span><div class="mccb-window"></div></div>
           </div>
           <div class="mccb-column" id="zone-mccb3">
             <div class="copper-riser"></div>
-            <div class="mccb-unit">
-              <span class="mccb-label">MCCB 3</span>
-              <div class="mccb-window"></div>
-            </div>
+            <div class="mccb-unit"><span class="mccb-label">MCCB 3</span><div class="mccb-window"></div></div>
           </div>
           <div class="mccb-column" id="zone-mccb4">
             <div class="copper-riser"></div>
-            <div class="mccb-unit">
-              <span class="mccb-label">MCCB 4</span>
-              <div class="mccb-window"></div>
-            </div>
+            <div class="mccb-unit"><span class="mccb-label">MCCB 4</span><div class="mccb-window"></div></div>
           </div>
           <div class="mccb-column" id="zone-mccb5">
             <div class="copper-riser"></div>
-            <div class="mccb-unit">
-              <span class="mccb-label">MCCB 5</span>
-              <div class="mccb-window"></div>
-            </div>
+            <div class="mccb-unit"><span class="mccb-label">MCCB 5</span><div class="mccb-window"></div></div>
           </div>
           <div class="mccb-column" id="zone-mccb6">
             <div class="copper-riser"></div>
-            <div class="mccb-unit">
-              <span class="mccb-label">MCCB 6</span>
-              <div class="mccb-window"></div>
-            </div>
+            <div class="mccb-unit"><span class="mccb-label">MCCB 6</span><div class="mccb-window"></div></div>
           </div>
         </div>
 
-        <!-- Earth Bar (left bottom) -->
         <div class="earth-bar" id="zone-earth_bar">
-          <div class="earth-screw"></div>
-          <div class="earth-screw"></div>
-          <div class="earth-screw"></div>
-          <div class="earth-screw"></div>
+          <div class="earth-screw"></div><div class="earth-screw"></div>
+          <div class="earth-screw"></div><div class="earth-screw"></div>
         </div>
 
-        <!-- Bottom Terminal Strip -->
         <div class="bottom-term-bar" id="zone-bottom_terminals">
           <span>TERM 1</span><span>TERM 2</span><span>TERM 3</span>
           <span>TERM 4</span><span>TERM 5</span><span>TERM 6</span>
         </div>
 
-        <!-- Neutral Bar (right bottom blue) -->
         <div class="neutral-bar" id="zone-neutral_bar">
-          <div class="neutral-screw"></div>
-          <div class="neutral-screw"></div>
-          <div class="neutral-screw"></div>
-          <div class="neutral-screw"></div>
-          <div class="neutral-screw"></div>
+          <div class="neutral-screw"></div><div class="neutral-screw"></div>
+          <div class="neutral-screw"></div><div class="neutral-screw"></div><div class="neutral-screw"></div>
         </div>
 
-        <!-- Exact Fault Pin -->
         <div class="fault-pin hidden" id="faultPin" title="Exact Hotspot">
           <i class="fas fa-exclamation"></i>
         </div>
       </div>
 
-      <!-- Exact Fault Readout -->
       <div class="fault-location-box" id="faultLocationBox">
         <div>
           <div class="fault-loc-title">EXACT FAULT / HOTSPOT POINT</div>
@@ -805,32 +670,57 @@
         <span class="reading-value" id="lastUpdate">--</span>
       </div>
     </div>
-
   </div>
 
-  <!-- TREND CHARTS ROW -->
-  <div class="grid-3col">
+  <!-- ROW 2: FAULT LOG + TRENDS -->
+  <div class="grid-2col-log">
+    <!-- FAULT LOG CARD -->
     <div class="card">
-      <div class="card-header"><h3><i class="fas fa-chart-line"></i> THERMAL MAX TREND</h3></div>
+      <div class="card-header">
+        <h3><i class="fas fa-clipboard-list"></i> FAULT & EVENT LOG</h3>
+        <div class="log-controls">
+          <button class="log-btn active" data-filter="ALL">ALL</button>
+          <button class="log-btn" data-filter="CRITICAL">CRITICAL</button>
+          <button class="log-btn" data-filter="WARNING">WARNING</button>
+          <button class="log-btn" data-filter="SENSORFAULT">FAULT</button>
+          <button class="log-btn" id="exportLogBtn"><i class="fas fa-download"></i> CSV</button>
+          <button class="log-btn danger-btn" id="clearLogBtn"><i class="fas fa-trash"></i> Clear</button>
+        </div>
+      </div>
+
+      <div class="log-table-wrap">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Severity</th>
+              <th>Panel Zone / Component</th>
+              <th>Peak</th>
+              <th>Pixel</th>
+              <th>MQ Δ</th>
+              <th>Ambient</th>
+            </tr>
+          </thead>
+          <tbody id="faultLogBody">
+            <tr><td colspan="7" class="empty-log">No faults logged yet. System monitoring active...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footer-note" id="logCountNote">0 events stored locally</div>
+    </div>
+
+    <!-- TREND CHARTS SIDE -->
+    <div class="card">
+      <div class="card-header"><h3><i class="fas fa-chart-line"></i> LIVE THERMAL & AMBIENT TRENDS</h3></div>
+      <div style="font-size:0.78rem;color:#8fa5bc;margin-bottom:4px;">Thermal Max (°C)</div>
       <div class="chart-container"><canvas id="thermalChart"></canvas></div>
-      <div class="footer-note">Last 10 readings</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><h3><i class="fas fa-chart-line"></i> AMBIENT TEMP TREND</h3></div>
+      <div style="font-size:0.78rem;color:#8fa5bc;margin-top:10px;margin-bottom:4px;">Ambient Temp (°C)</div>
       <div class="chart-container"><canvas id="ambientChart"></canvas></div>
-      <div class="footer-note">Last 10 readings</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><h3><i class="fas fa-fire-alt"></i> PANEL THERMAL THRESHOLDS</h3></div>
-      <div class="reading-row"><span class="reading-label">Normal Ambient</span><span class="reading-value">&lt; 35 °C</span></div>
-      <div class="reading-row"><span class="reading-label">Thermal Warning</span><span class="reading-value" style="color:#f1c40f;">≥ 45 °C</span></div>
-      <div class="reading-row"><span class="reading-label">Thermal Critical</span><span class="reading-value" style="color:#e74c3c;">≥ 60 °C</span></div>
-      <div class="reading-row"><span class="reading-label">MQ Gas Warning / Critical</span><span class="reading-value">100 / 250 Δ</span></div>
     </div>
   </div>
 
   <div class="footer-note">
-    <i class="fas fa-shield-alt"></i> Electrical Panel Internal Fault Pinpointing · Real-Time Firebase Telemetry
+    <i class="fas fa-shield-alt"></i> Electrical Panel Internal Fault Pinpointing · Persistent Fault Log · Real-Time Firebase Telemetry
   </div>
 </div>
 
@@ -840,6 +730,7 @@
   // ============================================================
   const FIREBASE_URL = "https://project-79607-default-rtdb.asia-southeast1.firebasedatabase.app";
   const FIREBASE_SECRET = "BWninEZ9yEyblnBgjRSMJhqUelak0sUHtwbPQrWe";
+  const LOG_STORAGE_KEY = "panel_thermal_fault_log_v1";
 
   // ============================================================
   // DOM ELEMENTS
@@ -877,92 +768,31 @@
   const wifiRSSIEl = document.getElementById('wifiRSSI');
   const lastUpdateEl = document.getElementById('lastUpdate');
 
+  const faultLogBody = document.getElementById('faultLogBody');
+  const logCountNote = document.getElementById('logCountNote');
+
   let lastPixels = null;
-  let lastHotspotX = 15;
-  let lastHotspotY = 12;
+  let activeFilter = "ALL";
+  let lastLoggedSignature = "";
+  let faultLogs = loadLogs();
 
   // ============================================================
   // PANEL ZONE DEFINITIONS (32x24 MLX90640 Coordinate Regions)
-  // Matches physical internal layout of the electrical panel photo:
-  // - Top copper busbar: y 0..5, x 4..28
-  // - Main breaker (left): x 0..7, y 3..12
-  // - 6 vertical copper risers & MCCBs: x 6..28, y 6..22
-  //   MCCB1: x 6..9, MCCB2: x 9..12, MCCB3: x 12..15,
-  //   MCCB4: x 15..18, MCCB5: x 18..21, MCCB6: x 21..25
-  // - Earth bar (bottom-left): x 0..5, y 12..23
-  // - Neutral bar (bottom-right blue): x 27..31, y 12..23
-  // - Bottom terminal strip: x 6..27, y 22..23
   // ============================================================
   const PANEL_ZONES = [
-    {
-      id: "bus_top",
-      name: "TOP COPPER BUSBAR (MAIN HORIZONTAL FEED)",
-      xMin: 3, xMax: 28, yMin: 0, yMax: 5,
-      rect: { left: 11, top: 10, width: 77, height: 8 }
-    },
-    {
-      id: "main_breaker",
-      name: "MAIN INCOMER BREAKER (LEFT)",
-      xMin: 0, xMax: 7, yMin: 3, yMax: 12,
-      rect: { left: 4, top: 17, width: 18, height: 31 }
-    },
-    {
-      id: "mccb1",
-      name: "MCCB 1 & COPPER RISER (TAP 1)",
-      xMin: 6, xMax: 10, yMin: 6, yMax: 23,
-      rect: { left: 20.5, top: 40, width: 10, height: 45 }
-    },
-    {
-      id: "mccb2",
-      name: "MCCB 2 & COPPER RISER (TAP 2)",
-      xMin: 10, xMax: 13, yMin: 6, yMax: 23,
-      rect: { left: 30.8, top: 40, width: 10, height: 45 }
-    },
-    {
-      id: "mccb3",
-      name: "MCCB 3 & COPPER RISER (TAP 3)",
-      xMin: 13, xMax: 16, yMin: 6, yMax: 23,
-      rect: { left: 41.2, top: 40, width: 10, height: 45 }
-    },
-    {
-      id: "mccb4",
-      name: "MCCB 4 & COPPER RISER (TAP 4)",
-      xMin: 16, xMax: 19, yMin: 6, yMax: 23,
-      rect: { left: 51.6, top: 40, width: 10, height: 45 }
-    },
-    {
-      id: "mccb5",
-      name: "MCCB 5 & COPPER RISER (TAP 5)",
-      xMin: 19, xMax: 22, yMin: 6, yMax: 23,
-      rect: { left: 62.0, top: 40, width: 10, height: 45 }
-    },
-    {
-      id: "mccb6",
-      name: "MCCB 6 & COPPER RISER (TAP 6)",
-      xMin: 22, xMax: 26, yMin: 6, yMax: 23,
-      rect: { left: 72.2, top: 40, width: 10, height: 45 }
-    },
-    {
-      id: "earth_bar",
-      name: "EARTH / GROUND BUSBAR (BOTTOM-LEFT)",
-      xMin: 0, xMax: 5, yMin: 12, yMax: 23,
-      rect: { left: 4, top: 52, width: 12, height: 45 }
-    },
-    {
-      id: "bottom_terminals",
-      name: "BOTTOM LOAD TERMINAL STRIP",
-      xMin: 6, xMax: 27, yMin: 22, yMax: 23,
-      rect: { left: 20.5, top: 88, width: 64, height: 8 }
-    },
-    {
-      id: "neutral_bar",
-      name: "NEUTRAL BUSBAR / BLUE DIN BAR (BOTTOM-RIGHT)",
-      xMin: 27, xMax: 31, yMin: 10, yMax: 23,
-      rect: { left: 85.5, top: 50, width: 9, height: 45 }
-    }
+    { id: "bus_top", name: "TOP COPPER BUSBAR (MAIN HORIZONTAL FEED)", xMin: 3, xMax: 28, yMin: 0, yMax: 5, rect: { left: 11, top: 10, width: 77, height: 8 } },
+    { id: "main_breaker", name: "MAIN INCOMER BREAKER (LEFT)", xMin: 0, xMax: 7, yMin: 3, yMax: 12, rect: { left: 4, top: 17, width: 18, height: 31 } },
+    { id: "mccb1", name: "MCCB 1 & COPPER RISER (TAP 1)", xMin: 6, xMax: 10, yMin: 6, yMax: 23, rect: { left: 20.5, top: 40, width: 10, height: 45 } },
+    { id: "mccb2", name: "MCCB 2 & COPPER RISER (TAP 2)", xMin: 10, xMax: 13, yMin: 6, yMax: 23, rect: { left: 30.8, top: 40, width: 10, height: 45 } },
+    { id: "mccb3", name: "MCCB 3 & COPPER RISER (TAP 3)", xMin: 13, xMax: 16, yMin: 6, yMax: 23, rect: { left: 41.2, top: 40, width: 10, height: 45 } },
+    { id: "mccb4", name: "MCCB 4 & COPPER RISER (TAP 4)", xMin: 16, xMax: 19, yMin: 6, yMax: 23, rect: { left: 51.6, top: 40, width: 10, height: 45 } },
+    { id: "mccb5", name: "MCCB 5 & COPPER RISER (TAP 5)", xMin: 19, xMax: 22, yMin: 6, yMax: 23, rect: { left: 62.0, top: 40, width: 10, height: 45 } },
+    { id: "mccb6", name: "MCCB 6 & COPPER RISER (TAP 6)", xMin: 22, xMax: 26, yMin: 6, yMax: 23, rect: { left: 72.2, top: 40, width: 10, height: 45 } },
+    { id: "earth_bar", name: "EARTH / GROUND BUSBAR (BOTTOM-LEFT)", xMin: 0, xMax: 5, yMin: 12, yMax: 23, rect: { left: 4, top: 52, width: 12, height: 45 } },
+    { id: "bottom_terminals", name: "BOTTOM LOAD TERMINAL STRIP", xMin: 6, xMax: 27, yMin: 22, yMax: 23, rect: { left: 20.5, top: 88, width: 64, height: 8 } },
+    { id: "neutral_bar", name: "NEUTRAL BUSBAR / BLUE DIN BAR (BOTTOM-RIGHT)", xMin: 27, xMax: 31, yMin: 10, yMax: 23, rect: { left: 85.5, top: 50, width: 9, height: 45 } }
   ];
 
-  // Create highlight overlays for every panel zone
   PANEL_ZONES.forEach(zone => {
     const box = document.createElement('div');
     box.className = 'zone-box';
@@ -974,9 +804,6 @@
     panelEnclosure.appendChild(box);
   });
 
-  // ============================================================
-  // MAP (x,y) PIXEL COORDINATES TO PHYSICAL PANEL ZONE
-  // ============================================================
   function resolvePanelZone(x, y) {
     if (y >= 22) return PANEL_ZONES.find(z => z.id === 'bottom_terminals');
     if (x <= 5 && y >= 11) return PANEL_ZONES.find(z => z.id === 'earth_bar');
@@ -1020,20 +847,137 @@
   initThermalGrid();
 
   // ============================================================
+  // FAULT LOG FUNCTIONS
+  // ============================================================
+  function loadLogs() {
+    try {
+      const raw = localStorage.getItem(LOG_STORAGE_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveLogs() {
+    try {
+      localStorage.setItem(LOG_STORAGE_KEY, JSON.stringify(faultLogs.slice(0, 200)));
+    } catch (e) {
+      console.warn("Could not save fault log:", e);
+    }
+  }
+
+  function recordFaultIfNeeded(severity, zone, hx, hy, peakTemp, mqDiff, ambientTemp, timestampMs) {
+    // Only log abnormal events: CRITICAL, WARNING, or SENSOR FAULT
+    if (severity === "NORMAL") return;
+
+    const sig = `${severity}|${zone.id}|${hx},${hy}`;
+    const now = Date.now();
+    const latest = faultLogs[0];
+
+    // Deduplicate identical consecutive faults within 30 seconds
+    if (latest && lastLoggedSignature === sig && (now - latest.ts < 30000)) {
+      latest.repeat = (latest.repeat || 1) + 1;
+      latest.timeStr = new Date(timestampMs || now).toLocaleTimeString();
+      saveLogs();
+      renderFaultLog();
+      return;
+    }
+
+    lastLoggedSignature = sig;
+    const entry = {
+      id: now + "-" + Math.random().toString(36).slice(2, 6),
+      ts: timestampMs || now,
+      timeStr: new Date(timestampMs || now).toLocaleTimeString(),
+      dateStr: new Date(timestampMs || now).toLocaleDateString(),
+      severity: severity.replace(" ", ""),
+      zoneId: zone.id,
+      zoneName: zone.name,
+      pixel: `(${hx},${hy})`,
+      peakTemp: typeof peakTemp === 'number' ? peakTemp.toFixed(1) + "°C" : "--",
+      mqDiff: mqDiff != null ? String(mqDiff) : "--",
+      ambient: typeof ambientTemp === 'number' ? ambientTemp.toFixed(1) + "°C" : "--",
+      repeat: 1
+    };
+
+    faultLogs.unshift(entry);
+    if (faultLogs.length > 200) faultLogs.pop();
+    saveLogs();
+    renderFaultLog();
+  }
+
+  function renderFaultLog() {
+    const filtered = faultLogs.filter(item => {
+      if (activeFilter === "ALL") return true;
+      return item.severity === activeFilter;
+    });
+
+    if (!filtered.length) {
+      faultLogBody.innerHTML = `<tr><td colspan="7" class="empty-log">No ${activeFilter === "ALL" ? "" : activeFilter + " "}fault events logged.</td></tr>`;
+    } else {
+      faultLogBody.innerHTML = filtered.map(item => `
+        <tr>
+          <td><strong>${item.timeStr}</strong><br><span style="font-size:0.68rem;color:#7e93a8;">${item.dateStr}</span></td>
+          <td><span class="sev-pill sev-${item.severity}">${item.severity}</span>${item.repeat > 1 ? ` <span style="font-size:0.7rem;color:#8fa5bc;">×${item.repeat}</span>` : ''}</td>
+          <td><strong>${item.zoneName}</strong></td>
+          <td style="font-weight:700;color:#ff8f8f;">${item.peakTemp}</td>
+          <td>${item.pixel}</td>
+          <td>${item.mqDiff}</td>
+          <td>${item.ambient}</td>
+        </tr>
+      `).join('');
+    }
+
+    logCountNote.innerText = `${faultLogs.length} event(s) stored locally · showing ${filtered.length}`;
+  }
+
+  // Filter buttons
+  document.querySelectorAll('.log-btn[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.log-btn[data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderFaultLog();
+    });
+  });
+
+  // Clear log
+  document.getElementById('clearLogBtn').addEventListener('click', () => {
+    if (!confirm("Clear all stored fault log entries?")) return;
+    faultLogs = [];
+    lastLoggedSignature = "";
+    saveLogs();
+    renderFaultLog();
+  });
+
+  // Export CSV
+  document.getElementById('exportLogBtn').addEventListener('click', () => {
+    if (!faultLogs.length) {
+      alert("No fault logs to export.");
+      return;
+    }
+    const header = ["Date", "Time", "Severity", "Zone", "Pixel", "PeakTemp", "MQ_Difference", "AmbientTemp", "Repeats"];
+    const rows = faultLogs.map(e => [
+      e.dateStr, e.timeStr, e.severity, `"${e.zoneName}"`, `"${e.pixel}"`, e.peakTemp, e.mqDiff, e.ambient, e.repeat || 1
+    ]);
+    const csv = [header.join(","), ...rows.map(r => r.join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `panel_fault_log_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  });
+
+  // ============================================================
   // CHARTS
   // ============================================================
   const thermalChart = new Chart(document.getElementById('thermalChart'), {
     type: 'line',
-    data: {
-      labels: [],
-      datasets: [{
-        label: 'Max Temp °C',
-        data: [],
-        borderColor: '#e67e22',
-        backgroundColor: 'rgba(230,126,34,0.15)',
-        tension: 0.2, fill: true, pointRadius: 3, borderWidth: 2
-      }]
-    },
+    data: { labels: [], datasets: [{
+      label: 'Max Temp °C', data: [],
+      borderColor: '#e67e22', backgroundColor: 'rgba(230,126,34,0.15)',
+      tension: 0.2, fill: true, pointRadius: 3, borderWidth: 2
+    }]},
     options: {
       responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false } },
@@ -1046,16 +990,11 @@
 
   const ambientChart = new Chart(document.getElementById('ambientChart'), {
     type: 'line',
-    data: {
-      labels: [],
-      datasets: [{
-        label: 'Ambient °C',
-        data: [],
-        borderColor: '#2ecc71',
-        backgroundColor: 'rgba(46,204,113,0.1)',
-        tension: 0.2, fill: true, pointRadius: 3, borderWidth: 2
-      }]
-    },
+    data: { labels: [], datasets: [{
+      label: 'Ambient °C', data: [],
+      borderColor: '#2ecc71', backgroundColor: 'rgba(46,204,113,0.1)',
+      tension: 0.2, fill: true, pointRadius: 3, borderWidth: 2
+    }]},
     options: {
       responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false } },
@@ -1081,7 +1020,7 @@
   // ============================================================
   // RENDER THERMAL MAP + EXACT PANEL FAULT HIGHLIGHT
   // ============================================================
-  function renderThermalAndPanel(pixels, hotspotX, hotspotY, maxTemp, riskStatus) {
+  function renderThermalAndPanel(pixels, hotspotX, hotspotY, maxTemp, riskStatus, mqDiff, ambientTemp, timestampMs) {
     const cells = thermalMapEl.children;
 
     if (!Array.isArray(pixels) || pixels.length !== 768) {
@@ -1096,6 +1035,11 @@
       exactComponentTemp.innerText = '-- °C';
       faultCalloutText.innerText = 'THERMAL SENSOR FAULT';
       faultCalloutPill.style.borderColor = '#f39c12';
+
+      if (riskStatus === 'SENSOR FAULT' || riskStatus === 'CRITICAL' || riskStatus === 'WARNING') {
+        const faultZone = { id: 'thermal_sensor', name: 'MLX90640 THERMAL CAMERA FAULT' };
+        recordFaultIfNeeded(riskStatus, faultZone, hotspotX ?? 0, hotspotY ?? 0, null, mqDiff, ambientTemp, timestampMs);
+      }
       return;
     }
 
@@ -1106,7 +1050,6 @@
     const max = Math.max(...pixels);
     const range = (max - min) || 1;
 
-    // Find exact hottest pixel
     let hotIdx = 0;
     for (let i = 0; i < 768; i++) {
       if (pixels[i] > pixels[hotIdx]) hotIdx = i;
@@ -1114,10 +1057,7 @@
 
     const hx = (typeof hotspotX === 'number' && hotspotX >= 0 && hotspotX < 32) ? hotspotX : (hotIdx % 32);
     const hy = (typeof hotspotY === 'number' && hotspotY >= 0 && hotspotY < 24) ? hotspotY : Math.floor(hotIdx / 32);
-    lastHotspotX = hx;
-    lastHotspotY = hy;
 
-    // Colour pixels Blue -> Cyan -> Yellow -> Orange -> Red
     for (let i = 0; i < 768; i++) {
       const norm = (pixels[i] - min) / range;
       let r, g, b;
@@ -1141,15 +1081,11 @@
     }
 
     const markerIdx = hy * 32 + hx;
-    if (cells[markerIdx]) {
-      cells[markerIdx].classList.add('hotspot-marker');
-    }
+    if (cells[markerIdx]) cells[markerIdx].classList.add('hotspot-marker');
 
-    // Resolve panel component
     const zone = resolvePanelZone(hx, hy);
     const peakTemp = typeof maxTemp === 'number' ? maxTemp : max;
 
-    // Clear all previous zone highlights
     document.querySelectorAll('.zone-box').forEach(b => {
       b.classList.remove('hot-warning', 'hot-critical', 'hot-normal');
     });
@@ -1164,12 +1100,16 @@
       else activeBox.classList.add('hot-normal');
     }
 
-    // Position Exact Fault Pin on Panel Diagram
     faultPin.classList.remove('hidden', 'warning-pin', 'normal-pin');
     const leftPct = Math.min(94, Math.max(5, (hx / 31) * 90 + 4));
     const topPct = Math.min(92, Math.max(8, (hy / 23) * 86 + 6));
     faultPin.style.left = leftPct + '%';
     faultPin.style.top = topPct + '%';
+
+    let computedSeverity = "NORMAL";
+    if (isCritical) computedSeverity = "CRITICAL";
+    else if (isWarning) computedSeverity = "WARNING";
+    else if (riskStatus === "SENSOR FAULT") computedSeverity = "SENSOR FAULT";
 
     if (isCritical) {
       faultPin.innerHTML = '<i class="fas fa-exclamation"></i>';
@@ -1203,6 +1143,9 @@
     exactComponentName.innerText = `${zone.name} · Pixel (${hx}, ${hy})`;
     exactComponentTemp.innerText = `${peakTemp.toFixed(1)} °C`;
     hotspotCoordsEl.innerText = `Hotspot: ${hx}, ${hy} (${peakTemp.toFixed(1)}°C)`;
+
+    // Record abnormal event into Fault Log
+    recordFaultIfNeeded(computedSeverity, zone, hx, hy, peakTemp, mqDiff, ambientTemp, timestampMs);
   }
 
   // ============================================================
@@ -1221,18 +1164,19 @@
 
     const thermalValid = data.thermalStatus === true;
     const pixels = data.thermalPixels;
+    const tsMs = data.timestamp ? data.timestamp * 1000 : Date.now();
 
     if (thermalValid && Array.isArray(pixels) && pixels.length === 768) {
       thermalMaxMinEl.innerText = `${data.thermalMax?.toFixed(1) ?? '--'} / ${data.thermalMin?.toFixed(1) ?? '--'} °C`;
       thermalAvgCenterEl.innerText = `${data.thermalAvg?.toFixed(1) ?? '--'} / ${data.thermalCenter?.toFixed(1) ?? '--'} °C`;
 
-      renderThermalAndPanel(pixels, data.hotspotX, data.hotspotY, data.thermalMax, risk);
+      renderThermalAndPanel(pixels, data.hotspotX, data.hotspotY, data.thermalMax, risk, data.mqDifference, data.ambientTemperature, tsMs);
 
       if (data.thermalMax != null) addChartPoint(thermalChart, data.thermalMax);
     } else {
       thermalMaxMinEl.innerText = '-- / -- °C';
       thermalAvgCenterEl.innerText = '-- / -- °C';
-      renderThermalAndPanel(null, 15, 12, null, risk);
+      renderThermalAndPanel(null, 15, 12, null, risk, data.mqDifference, data.ambientTemperature, tsMs);
     }
 
     const dhtOk = data.dhtStatus === true;
@@ -1301,6 +1245,8 @@
     }
   }
 
+  // Initial render of saved logs
+  renderFaultLog();
   fetchFirebaseData();
   setInterval(fetchFirebaseData, 3000);
 </script>
